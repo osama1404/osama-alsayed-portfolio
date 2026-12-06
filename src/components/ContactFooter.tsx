@@ -50,6 +50,9 @@ export default function ContactFooter({
     setErrorMessage('');
 
     try {
+      const accessKey =
+        import.meta.env.VITE_WEB3FORMS_KEY?.trim() || '767e31a4-9c35-4f88-a188-bd68da9dbc7e';
+
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
@@ -57,27 +60,34 @@ export default function ContactFooter({
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY || '767e31a4-9c35-4f88-a188-bd68da9dbc7e',
-          subject: `New Portfolio Inquiry from ${name}`,
+          access_key: accessKey,
+          subject: `New Portfolio Inquiry from ${name} → ${CONTACT_LINKS.email}`,
           from_name: 'osama.dev Portfolio',
+          replyto: email,
+          to_email: CONTACT_LINKS.email,
           name,
           email,
           message,
         }),
       });
 
-      const data = (await response.json()) as { success?: boolean; message?: string };
+      const data = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+        message?: string;
+      };
 
       if (response.ok && data.success === true) {
         setSubmitStatus('success');
         setFormData({ name: '', email: '', message: '' });
       } else {
+        const apiError =
+          data.message || `Web3Forms error (HTTP ${response.status}). Please copy my email below.`;
+        console.error('Web3Forms submission error:', { status: response.status, data });
         setSubmitStatus('error');
-        setErrorMessage(
-          data.message || 'Unable to send right now. Please copy my email directly below.'
-        );
+        setErrorMessage(apiError);
       }
-    } catch {
+    } catch (err) {
+      console.error('Web3Forms network error:', err);
       setSubmitStatus('error');
       setErrorMessage('Network error while sending. Please copy my email directly below.');
     }
