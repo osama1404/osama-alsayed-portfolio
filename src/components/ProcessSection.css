@@ -1,0 +1,85 @@
+.process-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.process-spotlight {
+  height: 100%;
+}
+
+.process-card-inner {
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.process-top-line {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.process-step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan-border);
+}
+
+.process-connector-bar {
+  display: none;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-cyan-border), transparent);
+}
+
+.process-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.process-card-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.process-deliverable {
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  border: 1px solid var(--accent-emerald-border);
+  align-self: flex-start;
+}
+
+@media (min-width: 900px) {
+  .process-stages {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.45rem;
+  }
+
+  .process-connector-bar {
+    display: block;
+  }
+}
