@@ -70,15 +70,23 @@ export default function CaseStudies({ onSelectProject }: CaseStudiesProps) {
         );
 
         const merged: GitHubRepoItem[] = data
-          .filter((r) => !r.fork && r.name.toLowerCase() !== CONTACT_LINKS.githubUsername.toLowerCase())
+          .filter((r) => {
+            const lower = r.name.toLowerCase();
+            if (
+              r.fork ||
+              lower === CONTACT_LINKS.githubUsername.toLowerCase() ||
+              lower === 'osama-alsayed-portfolio'
+            ) {
+              return false;
+            }
+            const hasPreset = snapshotByName.has(lower);
+            return hasPreset || Boolean(r.description && r.description.trim().length > 0);
+          })
           .map((r) => {
             const preset = snapshotByName.get(r.name.toLowerCase());
             return {
               name: r.name,
-              description:
-                r.description ||
-                preset?.description ||
-                `${r.language ?? 'Software'} repository on github.com/${CONTACT_LINKS.githubUsername}.`,
+              description: r.description || preset?.description || '',
               language: r.language || preset?.language || 'TypeScript',
               html_url: r.html_url,
               homepage: r.homepage,

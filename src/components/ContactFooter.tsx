@@ -57,7 +57,7 @@ export default function ContactFooter({
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY',
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY || '767e31a4-9c35-4f88-a188-bd68da9dbc7e',
           subject: `New Portfolio Inquiry from ${name}`,
           from_name: 'osama.dev Portfolio',
           name,

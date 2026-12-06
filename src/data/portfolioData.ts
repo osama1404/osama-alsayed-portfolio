@@ -418,32 +418,6 @@ export const GITHUB_REPOS_SNAPSHOT: GitHubRepoItem[] = [
     filterGroups: ['All', 'GitHub Repos', 'Systems & Workflows', 'Web & UI'],
     highlightTag: 'Academic Assistant Case Study',
   },
-  {
-    name: 'task',
-    description: 'JavaScript task management repository from github.com/osama1404/task.',
-    language: 'JavaScript',
-    html_url: 'https://github.com/osama1404/task',
-    homepage: null,
-    topics: ['javascript', 'web'],
-    stargazers_count: 0,
-    forks_count: 0,
-    pushed_at: '2026-06-01T16:05:55Z',
-    filterGroups: ['All', 'GitHub Repos', 'Web & UI'],
-    highlightTag: 'JavaScript Module',
-  },
-  {
-    name: 'secure',
-    description: 'JavaScript security & web utility repository from github.com/osama1404/secure.',
-    language: 'JavaScript',
-    html_url: 'https://github.com/osama1404/secure',
-    homepage: null,
-    topics: ['javascript', 'web'],
-    stargazers_count: 0,
-    forks_count: 0,
-    pushed_at: '2026-06-01T15:42:09Z',
-    filterGroups: ['All', 'GitHub Repos', 'Web & UI'],
-    highlightTag: 'JavaScript Module',
-  },
 ];
 
 export const WORKFLOW_SCENARIOS: WorkflowScenario[] = [
